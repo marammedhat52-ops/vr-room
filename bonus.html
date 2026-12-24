@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VISTA – Maram Medhat | Assignment 04 Bonus</title>
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;background:#D9E8F0}
+#panel{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:20;background:#192b36;color:white;padding:10px;border-radius:8px;max-width:calc(100% - 20px)}
+#panel strong{display:block;font-size:14px;margin-bottom:7px}
+#panel button{background:#f2f0ea;color:#20313a;border:0;border-radius:4px;padding:8px 10px;font-size:13px;cursor:pointer;touch-action:manipulation;margin:2px}
+#panel small{display:block;margin-top:6px;color:#e7eceb;font-size:11px}
+#notice{position:fixed;bottom:18px;left:10px;z-index:30;background:#192b36;color:white;padding:10px;border-radius:6px;max-width:90%}
+</style>
+</head>
+<body>
+<div id="panel">
+<strong>VISTA · Virtual Living Room</strong>
+<button id="overview">Room view</button><button id="inside">Inside room</button>
+<button id="forward">Forward</button><button id="back">Back</button>
+<small>Drag to look around · WASD / arrow keys to move</small>
+</div>
+<div id="notice">Loading the 3D room…</div>
+<a-scene background="color: #D9E8F0" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: false">
+    <a-entity light="type: ambient; color: #ffffff; intensity: 1.0"></a-entity>
+    <a-entity light="type: directional; color: #fff4e3; intensity: 1.25" position="-3 6 4"></a-entity>
+    <a-box id="floor" position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#D8C2A8"></a-box>
+    <a-box id="back-wall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#A4BBCD"></a-box>
+    <a-box id="right-wall" position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9"></a-box>
+    <a-box id="left-wall-rear" position="-2.5 1.5 -3.6" width="0.1" height="3" depth="0.8" color="#C5D0C9"></a-box>
+    <a-box id="left-wall-front" position="-2.5 1.5 -0.75" width="0.1" height="3" depth="1.5" color="#C5D0C9"></a-box>
+    <a-box id="left-wall-below-window" position="-2.5 0.625 -2.35" width="0.1" height="1.25" depth="1.7" color="#C5D0C9"></a-box>
+    <a-box id="left-wall-above-window" position="-2.5 2.725 -2.35" width="0.1" height="0.55" depth="1.7" color="#C5D0C9"></a-box>
+    <a-box id="window-glass" position="-2.5 1.85 -2.35" width="0.025" height="1.2" depth="1.7" color="#CDE6EF" material="opacity: 0.42; transparent: true; roughness: 0.2"></a-box>
+    <a-box id="window-frame-rear" position="-2.43 1.85 -3.2" width="0.09" height="1.28" depth="0.055" color="#F4F1E8"></a-box>
+    <a-box id="window-frame-front" position="-2.43 1.85 -1.5" width="0.09" height="1.28" depth="0.055" color="#F4F1E8"></a-box>
+    <a-box id="window-frame-centre" position="-2.43 1.85 -2.35" width="0.09" height="1.28" depth="0.055" color="#F4F1E8"></a-box>
+    <a-box id="window-frame-bottom" position="-2.43 1.25 -2.35" width="0.09" height="0.055" depth="1.76" color="#F4F1E8"></a-box>
+    <a-box id="window-frame-top" position="-2.43 2.45 -2.35" width="0.09" height="0.055" depth="1.76" color="#F4F1E8"></a-box>
+    <a-box id="window-frame-middle" position="-2.43 1.85 -2.35" width="0.09" height="0.055" depth="1.76" color="#F4F1E8"></a-box>
+    <a-box id="window-sill" position="-2.37 1.22 -2.35" width="0.27" height="0.07" depth="1.88" color="#E7DFD1"></a-box>
+    <a-cylinder id="curtain-rod" position="-2.28 2.62 -2.35" radius="0.025" height="2.02" color="#715C48" rotation="90 0 0"></a-cylinder>
+    <a-box id="curtain-rear-0" position="-2.3 1.85 -3.3325" width="0.14" height="1.48" depth="0.085" color="#EEE4D4"></a-box>
+    <a-box id="curtain-rear-1" position="-2.2649999999999997 1.85 -3.2575000000000003" width="0.14" height="1.48" depth="0.085" color="#EEE4D4"></a-box>
+    <a-box id="curtain-rear-2" position="-2.3 1.85 -3.1825" width="0.14" height="1.48" depth="0.085" color="#EEE4D4"></a-box>
+    <a-box id="curtain-rear-3" position="-2.2649999999999997 1.85 -3.1075000000000004" width="0.14" height="1.48" depth="0.085" color="#EEE4D4"></a-box>
+    <a-box id="curtain-front-0" position="-2.3 1.85 -1.5925" width="0.14" height="1.48" depth="0.085" color="#EEE4D4"></a-box>
+    <a-box id="curtain-front-1" position="-2.2649999999999997 1.85 -1.5175" width="0.14" height="1.48" depth="0.085" color="#EEE4D4"></a-box>
+    <a-box id="curtain-front-2" position="-2.3 1.85 -1.4425" width="0.14" height="1.48" depth="0.085" color="#EEE4D4"></a-box>
+    <a-box id="curtain-front-3" position="-2.2649999999999997 1.85 -1.3675" width="0.14" height="1.48" depth="0.085" color="#EEE4D4"></a-box>
+    <a-box id="skirting-back" position="0 0.055 -3.93" width="4.85" height="0.11" depth="0.035" color="#EDE4D5"></a-box>
+    <a-box id="skirting-left" position="-2.43 0.055 -2" width="0.035" height="0.11" depth="3.85" color="#EDE4D5"></a-box>
+    <a-box id="skirting-right" position="2.43 0.055 -2" width="0.035" height="0.11" depth="3.85" color="#EDE4D5"></a-box>
+    <a-box id="floor-seam-1" position="-2.0 0.001 -2" width="0.009" height="0.002" depth="3.88" color="#C2A88A"></a-box>
+    <a-box id="floor-seam-2" position="-1.5 0.001 -2" width="0.009" height="0.002" depth="3.88" color="#C2A88A"></a-box>
+    <a-box id="floor-seam-3" position="-1.0 0.001 -2" width="0.009" height="0.002" depth="3.88" color="#C2A88A"></a-box>
+    <a-box id="floor-seam-4" position="-0.5 0.001 -2" width="0.009" height="0.002" depth="3.88" color="#C2A88A"></a-box>
+    <a-box id="floor-seam-5" position="0.0 0.001 -2" width="0.009" height="0.002" depth="3.88" color="#C2A88A"></a-box>
+    <a-box id="floor-seam-6" position="0.5 0.001 -2" width="0.009" height="0.002" depth="3.88" color="#C2A88A"></a-box>
+    <a-box id="floor-seam-7" position="1.0 0.001 -2" width="0.009" height="0.002" depth="3.88" color="#C2A88A"></a-box>
+    <a-box id="floor-seam-8" position="1.5 0.001 -2" width="0.009" height="0.002" depth="3.88" color="#C2A88A"></a-box>
+    <a-box id="floor-seam-9" position="2.0 0.001 -2" width="0.009" height="0.002" depth="3.88" color="#C2A88A"></a-box>
+    <a-entity id="sofa" position="-0.75 0 -3.28" rotation="0 0 0">
+    <a-box id="sofa-platform" position="0 0.26 0" width="2.54" height="0.25" depth="0.91" color="#B49F87"></a-box>
+    <a-box id="sofa-back" position="0 0.68 -0.38" width="2.54" height="0.84" depth="0.19" color="#C9B9A4"></a-box>
+    <a-box id="sofa-seat-1" position="-0.75 0.44 0.035" width="0.71" height="0.17" depth="0.72" color="#E3D4C0"></a-box>
+    <a-box id="sofa-back-cushion-1" position="-0.75 0.8 -0.24" width="0.71" height="0.56" depth="0.16" color="#E3D4C0"></a-box>
+    <a-box id="sofa-seat-2" position="0 0.44 0.035" width="0.71" height="0.17" depth="0.72" color="#E3D4C0"></a-box>
+    <a-box id="sofa-back-cushion-2" position="0 0.8 -0.24" width="0.71" height="0.56" depth="0.16" color="#E3D4C0"></a-box>
+    <a-box id="sofa-seat-3" position="0.75 0.44 0.035" width="0.71" height="0.17" depth="0.72" color="#E3D4C0"></a-box>
+    <a-box id="sofa-back-cushion-3" position="0.75 0.8 -0.24" width="0.71" height="0.56" depth="0.16" color="#E3D4C0"></a-box>
+    <a-box id="sofa-arm-1" position="-1.15 0.55 0.02" width="0.24" height="0.48" depth="0.89" color="#C9B9A4"></a-box>
+    <a-box id="sofa-arm-2" position="1.15 0.55 0.02" width="0.24" height="0.48" depth="0.89" color="#C9B9A4"></a-box>
+    <a-box id="sofa-leg-1-1" position="-1.05 0.095 -0.33" width="0.1" height="0.19" depth="0.1" color="#795C43"></a-box>
+    <a-box id="sofa-leg-1-2" position="-1.05 0.095 0.33" width="0.1" height="0.19" depth="0.1" color="#795C43"></a-box>
+    <a-box id="sofa-leg-2-1" position="1.05 0.095 -0.33" width="0.1" height="0.19" depth="0.1" color="#795C43"></a-box>
+    <a-box id="sofa-leg-2-2" position="1.05 0.095 0.33" width="0.1" height="0.19" depth="0.1" color="#795C43"></a-box>
+    <a-box id="sofa-pillow-olive" position="-0.77 0.8 -0.1" width="0.37" height="0.36" depth="0.13" color="#74835F" rotation="0 0 10"></a-box>
+    <a-box id="sofa-pillow-cream" position="0.75 0.78 -0.1" width="0.37" height="0.35" depth="0.13" color="#F0E8DA" rotation="0 0 -10"></a-box>
+    </a-entity>
+    <a-entity id="chair" position="1 0 -2" rotation="0 -23 0">
+    <a-box id="chair-seat" position="0 0.5 0" width="1" height="0.1" depth="1" color="#D94B45"></a-box>
+    <a-box id="chair-back" position="0 1 -0.45" width="1" height="1" depth="0.1" color="#D94B45"></a-box>
+    <a-box id="chair-leg-1" position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+    <a-box id="chair-leg-2" position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+    <a-box id="chair-leg-3" position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+    <a-box id="chair-leg-4" position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+    </a-entity>
+    <a-box id="rug" position="-0.78 0.014 -1.85" width="2.5" height="0.026" depth="1.8" color="#C3CBB5"></a-box>
+    <a-box id="rug-edge-front" position="-0.78 0.029 -0.98" width="2.4" height="0.008" depth="0.04" color="#8C987D"></a-box>
+    <a-box id="rug-edge-back" position="-0.78 0.029 -2.72" width="2.4" height="0.008" depth="0.04" color="#8C987D"></a-box>
+    <a-entity id="coffee-table" position="-0.95 0 -1.94" rotation="0 0 0">
+    <a-box id="coffee-table-top" position="0 0.43 0" width="1.18" height="0.1" depth="0.63" color="#9B7654"></a-box>
+    <a-box id="table-leg-1" position="-0.48 0.22 -0.23" width="0.075" height="0.44" depth="0.075" color="#795C43"></a-box>
+    <a-box id="table-leg-2" position="0.48 0.22 -0.23" width="0.075" height="0.44" depth="0.075" color="#795C43"></a-box>
+    <a-box id="table-leg-3" position="-0.48 0.22 0.23" width="0.075" height="0.44" depth="0.075" color="#795C43"></a-box>
+    <a-box id="table-leg-4" position="0.48 0.22 0.23" width="0.075" height="0.44" depth="0.075" color="#795C43"></a-box>
+    <a-box id="table-book-one" position="-0.25 0.493 0.04" width="0.26" height="0.025" depth="0.19" color="#EEE6D8" rotation="0 12 0"></a-box>
+    <a-box id="table-book-two" position="-0.22 0.52 0.04" width="0.22" height="0.025" depth="0.16" color="#728261" rotation="0 -8 0"></a-box>
+    <a-cylinder id="table-vase" position="0.3 0.56 0" radius="0.09" height="0.17" color="#F2E8D8"></a-cylinder>
+    <a-sphere id="vase-leaf-1" position="0.26 0.71 0" radius="0.11" scale="0.35 1.15 0.5" color="#6C805D" segments-width="16" segments-height="10" rotation="0 0 15"></a-sphere>
+    <a-sphere id="vase-leaf-2" position="0.34 0.71 0.03" radius="0.11" scale="0.35 1.15 0.5" color="#6C805D" segments-width="16" segments-height="10" rotation="15 0 -20"></a-sphere>
+    <a-sphere id="vase-leaf-3" position="0.3 0.71 -0.035" radius="0.11" scale="0.35 1.15 0.5" color="#6C805D" segments-width="16" segments-height="10" rotation="-15 0 0"></a-sphere>
+    </a-entity>
+    <a-entity id="media-unit" position="2.2 0 -0.85" rotation="0 -90 0">
+    <a-box id="media-cabinet" position="0 0.28 0" width="1.46" height="0.43" depth="0.42" color="#A17F5E"></a-box>
+    <a-box id="media-front-1" position="-0.48 0.28 0.222" width="0.44" height="0.33" depth="0.025" color="#C9B093"></a-box>
+    <a-box id="media-handle-1" position="-0.48 0.3 0.243" width="0.11" height="0.024" depth="0.025" color="#6C5947"></a-box>
+    <a-box id="media-front-2" position="0 0.28 0.222" width="0.44" height="0.33" depth="0.025" color="#C9B093"></a-box>
+    <a-box id="media-handle-2" position="0 0.3 0.243" width="0.11" height="0.024" depth="0.025" color="#6C5947"></a-box>
+    <a-box id="media-front-3" position="0.48 0.28 0.222" width="0.44" height="0.33" depth="0.025" color="#C9B093"></a-box>
+    <a-box id="media-handle-3" position="0.48 0.3 0.243" width="0.11" height="0.024" depth="0.025" color="#6C5947"></a-box>
+    <a-box id="media-base" position="0 0.055 0" width="1.35" height="0.11" depth="0.33" color="#705745"></a-box>
+    <a-box id="tv-panel" position="0 1.13 0.03" width="1.36" height="0.76" depth="0.065" color="#313738"></a-box>
+    <a-box id="tv-screen" position="0 1.13 0.067" width="1.25" height="0.65" depth="0.012" color="#52666F"></a-box>
+    <a-box id="tv-stand" position="0 0.68 0.03" width="0.07" height="0.15" depth="0.08" color="#444A49"></a-box>
+    <a-box id="tv-foot" position="0 0.55 0.05" width="0.4" height="0.06" depth="0.24" color="#444A49"></a-box>
+    </a-entity>
+    <a-entity id="floor-lamp" position="1.89 0 -3.44" rotation="0 0 0">
+    <a-cylinder id="lamp-base" position="0 0.035 0" radius="0.22" height="0.07" color="#857058"></a-cylinder>
+    <a-cylinder id="lamp-pole" position="0 0.91 0" radius="0.026" height="1.7" color="#857058"></a-cylinder>
+    <a-cone id="lamp-shade" position="0 1.68 0" radius-bottom="0.28" radius-top="0.17" height="0.37" color="#F0E2C7"></a-cone>
+    </a-entity>
+    <a-entity id="plant" position="-2.03 0 -0.55" rotation="0 0 0">
+    <a-cone id="plant-pot" position="0 0.21 0" radius-bottom="0.16" radius-top="0.22" height="0.42" color="#B58D73"></a-cone>
+    <a-cylinder id="plant-soil" position="0 0.428 0" radius="0.205" height="0.02" color="#665442"></a-cylinder>
+    <a-cylinder id="plant-stem" position="0 0.7 0" radius="0.025" height="0.59" color="#6B7650"></a-cylinder>
+    <a-sphere id="plant-leaf-1" position="-0.17 0.8 0" radius="0.24" scale="0.42 1 .55" color="#6E895D" segments-width="16" segments-height="10" rotation="0 0 36"></a-sphere>
+    <a-sphere id="plant-leaf-2" position="0.16 0.88 0.04" radius="0.24" scale="0.42 1 .55" color="#6E895D" segments-width="16" segments-height="10" rotation="0 0 -36"></a-sphere>
+    <a-sphere id="plant-leaf-3" position="0 1.02 -0.11" radius="0.24" scale="0.42 1 .55" color="#6E895D" segments-width="16" segments-height="10" rotation="-35 0 0"></a-sphere>
+    <a-sphere id="plant-leaf-4" position="0.05 1.12 0" radius="0.24" scale="0.42 1 .55" color="#6E895D" segments-width="16" segments-height="10" rotation="0 0 -12"></a-sphere>
+    <a-sphere id="plant-leaf-5" position="-0.1 0.98 0.13" radius="0.24" scale="0.42 1 .55" color="#6E895D" segments-width="16" segments-height="10" rotation="35 0 30"></a-sphere>
+    </a-entity>
+    <a-box id="art-frame-1" position="-1.25 2.02 -3.925" width="0.6" height="0.66" depth="0.055" color="#8F735B"></a-box>
+    <a-box id="art-paper-1" position="-1.25 2.02 -3.886" width="0.515" height="0.575" depth="0.02" color="#F0E7D5"></a-box>
+    <a-box id="art-shape-1" position="-1.31 2.09 -3.87" width="0.15" height="0.35" depth="0.009" color="#9BA68D" rotation="0 0 14"></a-box>
+    <a-box id="art-shape-b-1" position="-1.16 1.95 -3.868" width="0.14" height="0.23" depth="0.009" color="#C5A485" rotation="0 0 -18"></a-box>
+    <a-box id="art-frame-2" position="-0.47 2.02 -3.925" width="0.6" height="0.66" depth="0.055" color="#8F735B"></a-box>
+    <a-box id="art-paper-2" position="-0.47 2.02 -3.886" width="0.515" height="0.575" depth="0.02" color="#F0E7D5"></a-box>
+    <a-box id="art-shape-2" position="-0.53 2.09 -3.87" width="0.15" height="0.35" depth="0.009" color="#9BA68D" rotation="0 0 14"></a-box>
+    <a-box id="art-shape-b-2" position="-0.38 1.95 -3.868" width="0.14" height="0.23" depth="0.009" color="#C5A485" rotation="0 0 -18"></a-box>
+    <a-entity id="rig" position="0 2.45 5.1">
+      <a-camera id="view" position="0 0 0" rotation="-9 0 0" camera="fov: 62; near: 0.05" look-controls="magicWindowTrackingEnabled: false" wasd-controls="enabled: false"></a-camera>
+    </a-entity>
+</a-scene>
+<script>
+const scene=document.querySelector('a-scene');
+const rig=document.querySelector('#rig'), view=document.querySelector('#view');
+const notice=document.querySelector('#notice');
+let ready=false;
+function pose(inside){
+  if(!ready)return;
+  const lc=view.components['look-controls'];
+  if(lc && lc.pitchObject && lc.yawObject){
+    lc.pitchObject.rotation.x=inside?0:-9*Math.PI/180;
+    lc.yawObject.rotation.y=0;
+  }
+  view.setAttribute('rotation',inside?'0 0 0':'-9 0 0');
+  rig.setAttribute('position',inside?'0 1.6 -0.25':(innerWidth<innerHeight?'0 2.65 7.9':'0 2.45 5.1'));
+}
+function move(dx,dz){
+  if(!ready)return;
+  const THREE=AFRAME.THREE;
+  const q=view.object3D.getWorldQuaternion(new THREE.Quaternion());
+  const f=new THREE.Vector3(0,0,-1).applyQuaternion(q); f.y=0; f.normalize();
+  const right=new THREE.Vector3(-f.z,0,f.x);
+  const p=rig.object3D.position;
+  p.addScaledVector(f,dz); p.addScaledVector(right,dx);
+  p.x=Math.max(-2.2,Math.min(2.2,p.x));p.z=Math.max(-3.7,Math.min(9,p.z));
+}
+function init(){
+  if(ready)return;
+  ready=true;pose(false);notice.hidden=true;
+}
+if(scene.hasLoaded)init();else scene.addEventListener('loaded',init,{once:true});
+document.querySelector('#overview').onclick=()=>pose(false);
+document.querySelector('#inside').onclick=()=>pose(true);
+document.querySelector('#forward').onclick=()=>move(0,.40);
+document.querySelector('#back').onclick=()=>move(0,-.40);
+window.addEventListener('keydown',e=>{
+  if(!ready || e.altKey || e.ctrlKey || e.metaKey)return;
+  const k=e.key.toLowerCase();
+  const keys={w:[0,.18],arrowup:[0,.18],s:[0,-.18],arrowdown:[0,-.18],a:[-.18,0],arrowleft:[-.18,0],d:[.18,0],arrowright:[.18,0]};
+  if(keys[k]){e.preventDefault();move(...keys[k]);}
+});
+setTimeout(()=>{if(!ready)notice.textContent='The 3D library could not load yet. Check your connection and refresh.'},12000);
+</script>
+</body>
+</html>
